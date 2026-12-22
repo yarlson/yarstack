@@ -53,7 +53,9 @@ Codex or Claude Code capability requires it.
 
 ## Body
 
-Write the body in concise English using direct, imperative instructions.
+Write the body in concise English using direct, imperative instructions. Organize
+the work and leave its execution to the agent: define the outcome, the stages and
+their order, handoffs to other skills, limits on authority, and what counts as done.
 
 1. Start with an H1 human-readable title.
 2. State the outcome or responsibility in one short paragraph.
@@ -70,6 +72,12 @@ skill into the same section template.
 - Give the skill one clear responsibility and trigger.
 - Include only knowledge or procedure that improves agent behavior beyond the
   repository guidance and the model's general capability.
+- Add detail to a step only when an agent gets it wrong without that detail: a
+  failure seen in real use, an unfamiliar tool or API, a costly or irreversible
+  action, or a choice that the agent would not make by itself. Give the reason in a
+  short clause when it is not obvious.
+- State each rule once, in the skill that owns it. When a skill calls another
+  skill, do not restate that skill's steps or limits.
 - Prefer repository evidence and observable behavior over assumptions.
 - Preserve user authorization boundaries for commits, pushes, network access,
   external writes, destructive actions, and subagent use.
@@ -92,7 +100,8 @@ Before adding or changing a skill, confirm:
 2. The skill is reusable beyond one repository or incident.
 3. Its description will select it at the right time without colliding with other
    descriptions.
-4. Every instruction has a concrete purpose.
+4. Removing any instruction would make the agent's result worse. Before you remove an
+   unusual rule, check the git history for the failure that it prevents.
 5. The body is shorter than the source material it replaces and contains no
    duplicated policy.
 6. Optional files have an immediate consumer.
