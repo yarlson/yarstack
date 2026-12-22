@@ -5,20 +5,18 @@ description: Review cross-cutting operational readiness after implementation and
 
 # Rollout Readiness Review
 
-Assess repository-local deployment readiness without performing or implying a live rollout.
+Decide from repository evidence whether a change can be deployed, observed, and rolled back safely. Do not deploy, run migrations, or change external systems, and do not claim readiness from live evidence that you do not have.
 
 ## Workflow
 
-1. Confirm the concrete change, target environment class, available evidence, and whether the task is repository review or explicitly authorized live verification.
-2. Identify the runtime delta, required configuration and permissions, startup and shutdown behavior, background work, migration order, and partial-state risk.
-3. Determine how failures appear through existing signals and how an operator verifies success.
-4. Check the mixed-version window: during a deploy, old and new versions run side by side, so each must work with the data, messages, and configuration that the other writes. Check that the previous version can still run against the state the new version leaves; if it cannot, rollback is not available, and the result must say so.
-5. Define the smallest safe deployment order, rollback conditions, and recovery path.
-6. Delegate IaC blast radius to `infra-review`, trust-boundary risk to `security-review`, dependency provenance to `dependency-review`, documentation drift to `docs-review`, and verification gaps to `code-review`.
-7. Run only trusted non-mutating repository checks unless the enclosing task separately authorizes implementation or live verification.
+1. Identify what changes at runtime: configuration, permissions, startup and shutdown, background work, and migrations.
+2. Check the mixed-version window. Old and new versions run side by side during a deploy, so each must work with the data, messages, and configuration that the other writes.
+3. Check that the previous version can run against the state that the new version leaves. If it cannot, rollback is not available, and the result must say so.
+4. Determine how an operator sees success and failure through existing signals.
+5. Define the smallest safe deployment order, the rollback conditions, and the recovery path.
 
-Report the runtime delta, prerequisites, failure visibility, success evidence, deployment order, rollback and recovery, blocking findings, residual risk, and confidence limits. State directly when no readiness finding exists.
+Use `infra-review`, `security-review`, `dependency-review`, `docs-review`, or `code-review` for risks that belong to them.
 
-Keep the review read-only by default. Never apply, deploy, execute migrations, change secrets or permissions, modify external systems, or claim production readiness from unavailable live evidence without explicit authority.
+## Result
 
-Finish when the required readiness answers are evidenced or explicitly inconclusive.
+Report the prerequisites, deployment order, success and failure signals, rollback and recovery, blocking findings, and remaining risk. Mark an answer inconclusive when the evidence is missing.

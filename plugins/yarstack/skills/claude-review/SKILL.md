@@ -9,7 +9,7 @@ Run Yarstack's `code-review` skill in a separate read-only Claude Opus session, 
 
 ## Workflow
 
-1. Work from the trusted repository root. Read the applicable instructions, and record the current commit and `git status --short`. Confirm that the `claude` CLI exists and that `claude plugin list` shows the `yarstack` plugin. The separate session uses the installed plugin version, not the working tree of this repository.
+1. Work from the repository root, and record the current commit and `git status --short`. Confirm that the `claude` CLI exists and that `claude plugin list` shows the `yarstack` plugin. The separate session uses the installed plugin version, not the working tree of this repository.
 2. Resolve the remote default branch with `git symbolic-ref --quiet --short refs/remotes/origin/HEAD`. If that reference is absent, use `gh repo view --json defaultBranchRef -q .defaultBranchRef.name` and prefix the result with `origin/`. Do not guess `main`, `master`, or another branch. Stop with an inconclusive result when neither command resolves a branch or the branch has no merge base with `HEAD`.
 3. The review scope is the change from the merge base with that branch through `HEAD`, plus all staged, unstaged, and untracked work. Do not edit files until the review ends.
 4. Run this command, in a background terminal when the host supports one, with the resolved branch in place of `<default-branch>`:
@@ -32,4 +32,4 @@ Run Yarstack's `code-review` skill in a separate read-only Claude Opus session, 
 
 ## Result
 
-Report the confirmed findings in severity order with file and line references. Also report the resolved default branch, the reviewed scope, whether the separate review ran its lanes or reported itself as degraded, the checks performed, the discarded or inconclusive claims, and the remaining uncertainty. State directly when no actionable findings remain.
+Report the confirmed findings in severity order with file and line references, or say that none remain. Add the base branch, whether the separate review ran its lanes or was degraded, the discarded claims, and the remaining uncertainty.

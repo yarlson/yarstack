@@ -5,20 +5,16 @@ description: Review dependency necessity, identity, provenance, and reproducibil
 
 # Dependency Review
 
-Show that each changed dependency is needed, is the intended project, and resolves the same way on every build.
+Show that each changed dependency is needed, is the intended project, and resolves the same way on every build. Never install packages, run lifecycle scripts, or regenerate lockfiles without authority.
 
-## Workflow
+For each added, removed, or changed dependency or tool, check:
 
-1. Identify the changed dependency surface, the comparison target, the repository's pinning policy, and its usual update path.
-2. For each added, removed, or changed dependency or tool, name its consumer and the current need. A dependency that a few lines of code or an existing dependency could replace is a finding.
-3. Confirm the identity of each new package: the exact name matches the intended project, its source repository and publisher are the expected ones, and it is not a near-miss of a popular name. Code models invent plausible package names, so a name that appears in no registry, or that a different publisher owns, is a blocking finding.
-4. Check maintenance and license: the project is not archived or deprecated, and its license is compatible with the repository's license and policy.
-5. Check that manifests, lockfiles, vendored code, checksums, and generated state agree, without normalizing unrelated content. Flag floating versions, Git or URL sources, fetched installers, lifecycle scripts, and pins that differ from how the repository pins other dependencies.
-6. Run the repository's configured audit command, such as `npm audit`, `pip-audit`, `govulncheck`, or `cargo audit`, when one exists. Read-only registry and advisory queries are fine when the host allows network access. Never install packages, run lifecycle scripts, regenerate lockfiles, or change caches without explicit authority.
-7. Delegate exploitability and credentials to `security-review`, CI machinery to `ci-review`, infrastructure impact to `infra-review`, and runtime compatibility to `rollout-readiness-review`.
+1. **Need:** name its consumer. A dependency that a few lines or an existing dependency could replace is a finding.
+2. **Identity:** the exact name, source repository, and publisher are the intended ones. Code models invent plausible package names, so a name that is in no registry or belongs to another publisher is a blocking finding.
+3. **Health:** it is maintained, and its license fits the repository.
+4. **Reproducibility:** manifests, lockfiles, checksums, and vendored code agree, and pins follow the repository's policy. Flag floating versions, Git or URL sources, fetched installers, and lifecycle scripts.
+5. **Known vulnerabilities:** run the repository's configured audit command when it has one.
 
-Do not upgrade unrelated dependencies, churn an entire lockfile, recommend new scanners, or trust committed generated code without checking its source.
+Use `security-review` for exploitability, `ci-review` for CI machinery, `infra-review` for infrastructure, and `rollout-readiness-review` for runtime compatibility. Do not recommend unrelated upgrades or new scanners.
 
-## Result
-
-Report each finding with its location, the affected contract, the evidence, the consequence, the smallest correction, how to verify it, and the uncertainty. State directly when no actionable finding exists. When tooling or provenance data is unavailable, report the result as inconclusive with the missing evidence. Finish when every changed dependency is accounted for.
+Report each finding with its location, evidence, consequence, and smallest correction, or say that there is none. Call the result inconclusive when provenance data is unavailable.

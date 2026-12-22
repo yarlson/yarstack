@@ -5,19 +5,17 @@ description: Audit CI workflow design and effectiveness without modifying it. Us
 
 # CI Review
 
-Show which CI components protect a real contract, and which are stale, redundant, unsafe, or ineffective.
+Show which CI components protect a real contract, and which are stale, redundant, unsafe, or ineffective. Do not edit workflows, rerun jobs, or change repository settings.
 
 ## Workflow
 
-1. Confirm the repository, the comparison target if there is one, the supported platforms, and the checks required for merge.
-2. Map the triggers, jobs, called commands, environments, token permissions, secrets, caches, artifacts, release paths, deployment paths, and required checks. Note each trigger that runs code from forks or untrusted contributors, and the secrets and permissions that code receives.
-3. For each component, name its consumer and the contract it enforces. Read the repository, and, when the host allows it, bounded read-only run history such as `gh run list --workflow <file> --limit 20`, to see whether a check actually runs, fails, or is skipped.
-4. Look for duplicated logic, mismatched tool versions, path filters that skip required checks, unused matrix entries, ignored results such as `continue-on-error` or `|| true`, retries that hide flaky tests, dead paths, permissions broader than the job needs, third-party actions referenced by a mutable tag or branch, and caches or artifacts that nothing reads.
-5. Classify each actionable item as `keep`, `simplify`, `merge`, `fix`, `remove`, or `owner decision`.
-6. Delegate tool provenance to `dependency-review`, exploit paths to `security-review`, infrastructure semantics to `infra-review`, runtime readiness to `rollout-readiness-review`, and test sufficiency to `code-review`.
+1. Map the triggers, jobs, commands, permissions, secrets, caches, artifacts, and release paths, and the checks that merging requires. Note which triggers run code from forks, and the secrets and permissions that code receives.
+2. For each component, name its consumer and the contract it enforces. Use bounded run history, such as `gh run list --workflow <file> --limit 20`, to see whether a check actually runs, fails, or is skipped.
+3. Look for path filters that skip required checks, ignored results such as `continue-on-error` or `|| true`, retries that hide flaky tests, duplicated logic, mismatched tool versions, excess permissions, third-party actions on a mutable tag, and caches or artifacts that nothing reads.
+4. Recommend `simplify`, `merge`, `fix`, `remove`, or `owner decision` for each problem. Do not remove a safety gate on speculation or propose a broad rewrite.
 
-Do not edit workflows, rerun jobs, or change repository settings. Do not remove a safety gate on speculation, recommend scanners for appearance, or propose a broad rewrite.
+Use `dependency-review` for tool provenance, `security-review` for exploit paths, `infra-review` for infrastructure, `rollout-readiness-review` for runtime readiness, and `code-review` for test sufficiency.
 
 ## Result
 
-For each finding, report the location, the affected contract, the evidence, the consequence, the recommended disposition, the risk of making the change, and how to verify it. Order findings by consequence. State the scope, the evidence limits, and the smallest sequence of cleanup steps, or state that nothing is actionable. Recommendations do not authorize implementation.
+Order the findings by consequence. For each one, give the location, evidence, recommendation, the risk of the change, and how to verify it. State the limits of the evidence, or that nothing needs action.
