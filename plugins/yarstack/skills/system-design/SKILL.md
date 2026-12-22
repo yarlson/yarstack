@@ -1,6 +1,6 @@
 ---
 name: system-design
-description: Design the smallest system or feature architecture that satisfies stated current requirements, for a greenfield product or a new capability in an existing codebase. Use when the user wants a proposed design with components, non-goals, and growth triggers; not for investigating existing behavior, settling one open decision, or planning phases.
+description: Design the smallest system or feature architecture that satisfies stated current requirements. Use when the user wants a proposed design, wants to settle open architecture decisions one question at a time, or asks for bold or unconventional alternatives; not for investigating existing behavior or planning phases.
 ---
 
 # System Design
@@ -29,8 +29,18 @@ Produce the smallest design that satisfies today's stated requirements and name 
 3. Estimate processes, external dependencies, modules, and rough lines of code. When the estimate exceeds what the team can build and operate within the horizon, cut components or scope, not quality.
 4. State the strongest simpler alternative and the named requirement it fails. If it fails none, adopt it.
 
-Use `architecture-refine` when the user must choose between remaining options, `technical-spike` for a blocking external fact, `alternatives-explore` for a contrarian bet, and `plan-create` to turn the accepted design into phases. Do not implement, write a plan, or edit repository documents unless authorized.
+## Settle open decisions with the user
+
+When a choice belongs to the user, find the facts yourself and ask only about the choice. Start with the decision that others depend on or that costs most to reverse. Ask one question at a time, with two or three concrete options, their tradeoffs, and a recommendation. Say so when an answer conflicts with a constraint or an earlier decision. Stop when no open decision changes the next step. If the user asked only to settle a decision, do this without a full design.
+
+## Explore bold alternatives when asked
+
+Describe the conventional approach as the baseline. Offer three to five alternatives that each reject a different assumption behind it, not only a different tool, and name how each one is most likely to fail. Say so if the baseline wins. Recommend one cheap experiment, and fix the results that would confirm and reject it before it runs.
+
+## Handoffs
+
+Use `technical-spike` for a blocking external fact and `plan-create` to turn the accepted design into phases. Do not implement, write a plan, or edit repository documents unless authorized.
 
 ## Result
 
-Report the requirements and assumptions with values, non-goals, each component with the requirement it satisfies, the data flow for each main job, deferred concerns with triggers, the size estimate, the rejected simpler alternative, and open decisions. Finish when every component traces to a requirement and every excluded concern has a trigger.
+For a full design, report the requirements and assumptions with values, non-goals, each component with the requirement it satisfies, the data flow for each main job, deferred concerns with triggers, the size estimate, the rejected simpler alternative, and open decisions. Finish when every component traces to a requirement and every excluded concern has a trigger.

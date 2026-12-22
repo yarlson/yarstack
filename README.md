@@ -123,7 +123,7 @@ Use Yarstack's plan-deliver skill to deliver docs/usage-limits-plan.md. You may
 commit, push, open the pull request, fix CI, and resolve review threads.
 ```
 
-Use `architecture-refine` if you still need to settle a design decision.
+Use `system-design` if you still need to settle a design decision.
 
 Use a phased plan when the work needs separate implementation steps. For a
 focused bug fix, start with `behavior-implement`.
@@ -248,9 +248,7 @@ from plugins, so in Codex these skills use Codex's own subagents.
 | --- | --- |
 | [`system-investigate`](plugins/yarstack/skills/system-investigate/SKILL.md) | Explain existing behavior and recommend a change when the evidence supports it. |
 | [`bug-report-reproduce`](plugins/yarstack/skills/bug-report-reproduce/SKILL.md) | Reproduce a reported problem with synthetic data, prove the cause, and record a narrated walkthrough. |
-| [`system-design`](plugins/yarstack/skills/system-design/SKILL.md) | Design a system or feature around current requirements and constraints. |
-| [`architecture-refine`](plugins/yarstack/skills/architecture-refine/SKILL.md) | Settle open architecture decisions before planning. |
-| [`alternatives-explore`](plugins/yarstack/skills/alternatives-explore/SKILL.md) | Compare different ways to solve the problem and propose a test for the recommendation. |
+| [`system-design`](plugins/yarstack/skills/system-design/SKILL.md) | Design a system or feature around current requirements, settle open decisions, or compare bold alternatives. |
 | [`technical-spike`](plugins/yarstack/skills/technical-spike/SKILL.md) | Resolve one technical uncertainty about an external tool or specific version that blocks the work. |
 | [`plan-create`](plugins/yarstack/skills/plan-create/SKILL.md) | Turn settled decisions into ordered implementation phases. |
 | [`test-design`](plugins/yarstack/skills/test-design/SKILL.md) | Design repeatable tests for the behavior and failure cases that matter to the change. |

@@ -54,7 +54,7 @@ Own one investigation from the user's question to an evidence-backed verdict and
 1. State what evidence would confirm, refute, or leave the hypothesis unresolved.
 2. Challenge the leading explanation with the strongest plausible alternative.
 3. Run focused repository-native, read-only checks or tests when they can distinguish the alternatives. Do not execute untrusted code or mutate production state.
-4. Use `technical-spike` when one external or version-specific fact requires deeper bounded research. Use `architecture-refine` only when a user decision, rather than discoverable evidence, must define the desired architecture.
+4. Use `technical-spike` when one external or version-specific fact requires deeper bounded research. Use `system-design` only when a user decision, rather than discoverable evidence, must define the desired architecture.
 5. Treat tests of current behavior as baseline evidence, not proof that a proposed behavior is correct. Require a behavioral test or realistic evaluation for the proposed contract.
 6. Record source limitations, stale evidence, and facts that could change with versions or deployment state.
 
