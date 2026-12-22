@@ -10,6 +10,11 @@
   "pi": {
     "skills": [
       "./plugins/yarstack/skills"
-    ]
+    ],
+    "subagents": {
+      "agents": [
+        "./plugins/yarstack/pi-agents"
+      ]
+    }
   }
 }
