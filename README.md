@@ -22,8 +22,8 @@ to use its instructions with your repository and available tools.
 - `behavior-implement` looks for existing code, standard-library solutions, and
   native platform features before writing new code. It starts product changes
   with a failing test.
-- `phase-validate` checks each acceptance criterion against the implementation
-  and test results. It identifies criteria that remain unverified.
+- `plan-deliver` checks each requirement in the plan against evidence that would
+  fail if the requirement were not met. It reports what remains unverified.
 - `code-review` checks suspected defects against the source before reporting
   them as findings. Each finding must describe a concrete failure scenario.
 
@@ -116,16 +116,14 @@ Use Yarstack's plan-create skill to turn the agreed design into a plan at
 docs/usage-limits-plan.md, with ordered phases and acceptance checks.
 ```
 
-Then work through one phase at a time:
+Then have the agent deliver the plan as one pull request:
 
 ```text
-Use Yarstack's phase-implement skill to implement phase 1 of docs/usage-limits-plan.md.
-Use Yarstack's phase-validate skill to check phase 1 against the plan.
-Use Yarstack's phase-review skill to review phase 1 for structural regressions.
+Use Yarstack's plan-deliver skill to deliver docs/usage-limits-plan.md. You may
+commit, push, open the pull request, fix CI, and resolve review threads.
 ```
 
-Send one request at a time. After each step finishes, send the next one. Use
-`architecture-refine` if you still need to settle a design decision.
+Use `architecture-refine` if you still need to settle a design decision.
 
 Use a phased plan when the work needs separate implementation steps. For a
 focused bug fix, start with `behavior-implement`.
@@ -255,7 +253,6 @@ from plugins, so in Codex these skills use Codex's own subagents.
 | [`alternatives-explore`](plugins/yarstack/skills/alternatives-explore/SKILL.md) | Compare different ways to solve the problem and propose a test for the recommendation. |
 | [`technical-spike`](plugins/yarstack/skills/technical-spike/SKILL.md) | Resolve one technical uncertainty about an external tool or specific version that blocks the work. |
 | [`plan-create`](plugins/yarstack/skills/plan-create/SKILL.md) | Turn settled decisions into ordered implementation phases. |
-| [`plan-update`](plugins/yarstack/skills/plan-update/SKILL.md) | Fix incorrect phase order, prerequisites, or checks when implementation exposes them. |
 | [`test-design`](plugins/yarstack/skills/test-design/SKILL.md) | Design repeatable tests for the behavior and failure cases that matter to the change. |
 
 ### Implement and verify
@@ -263,9 +260,6 @@ from plugins, so in Codex these skills use Codex's own subagents.
 | Skill | Use it to |
 | --- | --- |
 | [`behavior-implement`](plugins/yarstack/skills/behavior-implement/SKILL.md) | Write a failing test, implement the behavior, and refactor with checks passing. |
-| [`phase-implement`](plugins/yarstack/skills/phase-implement/SKILL.md) | Implement one selected phase from a plan. |
-| [`phase-validate`](plugins/yarstack/skills/phase-validate/SKILL.md) | Check a phase against its acceptance criteria and fix what fails to meet them. |
-| [`phase-review`](plugins/yarstack/skills/phase-review/SKILL.md) | Check a validated phase for new problems in code structure. |
 | [`go-code-reduce`](plugins/yarstack/skills/go-code-reduce/SKILL.md) | Reduce Go code without changing its behavior or making it harder to maintain. |
 | [`skill-optimize`](plugins/yarstack/skills/skill-optimize/SKILL.md) | Reduce an existing skill's context cost without weakening its behavior or outcome. |
 | [`cli-control`](plugins/yarstack/skills/cli-control/SKILL.md) | Verify CLI or TUI behavior in a real terminal. |
@@ -302,7 +296,6 @@ from plugins, so in Codex these skills use Codex's own subagents.
 | [`docs-drift-review`](plugins/yarstack/skills/docs-drift-review/SKILL.md) | Find documentation made inaccurate by the current change. |
 | [`text-improve`](plugins/yarstack/skills/text-improve/SKILL.md) | Rewrite technical prose for clarity while preserving meaning. |
 | [`marketing-claims-review`](plugins/yarstack/skills/marketing-claims-review/SKILL.md) | Check or rewrite product claims against what the product does. |
-| [`spec-update`](plugins/yarstack/skills/spec-update/SKILL.md) | Correct an inaccurate product, architecture, API, or behavior specification. |
 
 ### Refine issues and deliver work
 

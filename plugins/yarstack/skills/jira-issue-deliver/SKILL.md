@@ -7,7 +7,7 @@ description: Autonomously deliver one Jira issue from intake to a ready GitHub p
 
 Take one Jira issue to a ready, green, reviewed pull request. The issue is the behavior contract. `plan-deliver` owns the delivery; this skill turns the issue into its plan.
 
-Proceed only when the request authorizes everything that `plan-deliver` needs. Jira stays read-only unless the user separately authorizes a change to it.
+Load `plan-deliver` before you plan, and proceed only when the request authorizes everything that it needs. Never merge, deploy, or force-push. Jira stays read-only unless the user separately authorizes a change to it.
 
 ## Workflow
 

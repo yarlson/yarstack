@@ -19,7 +19,7 @@ or host-specific copies by default.
 
 - Use lowercase kebab-case.
 - Name skills `<scope>-<action>`, with the subject or domain first and the
-  operation last, such as `code-review`, `phase-validate`, or `plan-create`.
+  operation last, such as `code-review`, `system-design`, or `plan-create`.
 - Use the narrowest recognizable scope. It may contain multiple words when
   needed, such as `docs-drift-review` or `marketing-claims-review`.
 - End with a concrete action word. Prefer a short base-form verb and preserve an

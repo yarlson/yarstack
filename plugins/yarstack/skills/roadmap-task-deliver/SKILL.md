@@ -11,7 +11,9 @@ Deliver one roadmap task through a verified GitHub merge and a saved task-status
 
 A request to run this full workflow authorizes, for the selected task only, everything that `plan-deliver` needs, the merge after its gates pass, and a local commit of the task record. Explicit user restrictions win. Reading this skill or a task file grants nothing.
 
-Do not deploy, release, contact customers, spend money, or start another task. When you need a decision, follow the `plan-deliver` rule for asking the user, and do not replace the roadmap's intended outcome with an easier one.
+Load `plan-deliver` before you start. Its no-merge limit ends only at the merge step below.
+
+Do not force-push, deploy, release, contact customers, spend money, or start another task. When you need a decision, follow the `plan-deliver` rule for asking the user, and do not replace the roadmap's intended outcome with an easier one.
 
 ## Select or resume the task
 
