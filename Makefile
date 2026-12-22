@@ -1,6 +1,6 @@
 YARSTACK_PLUGIN_DIR := plugins/yarstack
 YARBRAIN_PLUGIN_DIR := plugins/yarbrain
-PLUGIN_SCANNER := pipx run plugin-scanner==2.0.1112
+PLUGIN_SCANNER := pipx run plugin-scanner==3.62.0
 
 .PHONY: validate validate-yarbrain validate-codex validate-claude install-system-prompt
 
