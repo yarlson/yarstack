@@ -21,7 +21,7 @@ or host-specific copies by default.
 - Name skills `<scope>-<action>`, with the subject or domain first and the
   operation last, such as `code-review`, `system-design`, or `plan-create`.
 - Use the narrowest recognizable scope. It may contain multiple words when
-  needed, such as `docs-drift-review` or `marketing-claims-review`.
+  needed, such as `rollout-readiness-review` or `marketing-claims-review`.
 - End with a concrete action word. Prefer a short base-form verb and preserve an
   established operation term when it is clearer than forced grammar.
 - Keep the name short. Do not use abstract labels that hide the operation or

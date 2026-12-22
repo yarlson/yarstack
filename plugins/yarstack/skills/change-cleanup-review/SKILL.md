@@ -9,7 +9,7 @@ Find material in a change that is unnecessary or misleading and that moves avoid
 
 ## Scope
 
-Do not judge whether the implementation is correct, secure, fast, well designed, idiomatic, or tested enough, and do not propose refactors. Route those concerns to `code-review`, `security-review`, `test-gap-review`, or `docs-drift-review`. A normal bug, design objection, test gap, or style preference is not a cleanup finding.
+Do not judge whether the implementation is correct, secure, fast, well designed, idiomatic, or tested enough, and do not propose refactors. Route those concerns to `code-review`, `security-review`, `test-gap-review`, or `docs-review`. A normal bug, design objection, test gap, or style preference is not a cleanup finding.
 
 Do not call material AI-generated unless its origin is disclosed or established. Origin does not decide whether a finding is valid.
 

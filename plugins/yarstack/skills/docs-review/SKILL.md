@@ -1,23 +1,28 @@
 ---
 name: docs-review
-description: Audit or improve general repository documentation against implemented behavior. Use for deliberate README or documentation-quality work not owned by a more specific documentation skill.
+description: Audit or update repository documentation against implemented behavior. Use for documentation that the current change made wrong, for README or general documentation quality, for current-state context under docs/context/, or to document one product journey; not for persuasive product claims, which belong to marketing-claims-review.
 ---
 
 # Documentation Review
 
-Own general repository-document quality in an explicit audit-only or authorized edit mode.
+Make documentation match what the repository does. Report only, unless the task authorizes edits.
+
+## Choose the scope
+
+- **Current change:** find only the documentation that the change made wrong. Search all documentation for every identifier that the change adds, renames, or removes, including old names: commands, flags, configuration keys, endpoints, error messages, paths, and defaults. Do not widen this into a general review.
+- **Document set:** judge the requested documents for accuracy, structure, and gaps for their audience.
+- **`docs/context/`:** record implemented responsibilities, ownership, contracts, state, invariants, and flows that cross components. Leave out what a reader gets quickly from the code, and plans or history. Do not introduce this directory in a repository that has not adopted it unless the user asks.
+- **Product journey:** follow one actor to one goal, and mark each step as implemented, specified only, or unknown, with a link to its evidence or the owner of the unknown.
 
 ## Workflow
 
-1. Confirm audience, document set, desired outcome, and whether the task authorizes edits.
-2. Route current-change drift to `docs-drift-review`, `docs/context/` structure to `repo-context-document`, semantic contracts to `spec-update`, journeys to `critical-journey-document`, and persuasive claims to `marketing-claims-review`.
-3. Verify content against implementation, commands, configuration, examples, tests, metadata, and canonical documents. Run documented commands and examples when they are read-only or can run in a scratch directory, because an example that does not run is the defect readers hit first. Read the code for the rest, and say which claims you ran and which you only read.
-4. Classify evidence-backed findings as `keep`, `update`, `merge`, `split`, `move`, `archive`, or `remove`.
-5. In audit-only mode, return prioritized findings without edits.
-6. In edit mode, change only the confirmed document set and preserve repository structure and voice unless that structure is the requested defect.
-7. Use `text-improve` on changed prose without changing verified facts, required terminology, or intentional voice.
-8. Require explicit authority before archiving, removing, or materially expanding the document set.
+1. Check each claim against the code, configuration, and tests. Run documented commands and examples when they are read-only or can run in a scratch directory. Say which claims you ran and which you only read.
+2. Report each problem with the claim, the evidence, and the correction.
+3. When edits are authorized, change only the documents in scope and keep their structure and voice. Correct generated documentation at its source. Link to the canonical document instead of copying it. Use `text-improve` on changed prose.
+4. Ask before you remove, archive, or add documents. A new product or architecture decision belongs to the user: report it, and do not write it into a specification as fact.
 
-Do not invent features, commands, architecture, benchmarks, screenshots, promises, or roadmap items; impose a generic template; or broaden a focused request.
+Use `marketing-claims-review` for persuasive product claims.
 
-Finish with an evidence-backed audit or verified scoped edits, plus unresolved facts that need an owner.
+## Result
+
+Report the findings or edits with their evidence, or state that nothing is wrong and what you searched. List the facts that still need an owner.

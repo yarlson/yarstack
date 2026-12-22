@@ -17,7 +17,7 @@ Own claim substantiation, positioning, comparisons, and first-visitor clarity re
 6. Rewrite only when authorized, preserving distinctions between shipped, partial, experimental, planned, and unsupported behavior.
 7. After an authorized rewrite, use `text-improve` to improve the prose without weakening substantiation, necessary qualifications, or intentional voice.
 
-Use `docs-review` for repository-document structure and discoverability, and `docs-drift-review` only for drift caused by the current change. Mark a comparative claim about another product unverified unless current, authoritative public evidence supports it, and cite that evidence.
+Use `docs-review` for the structure and accuracy of other repository documents. Mark a comparative claim about another product unverified unless current, authoritative public evidence supports it, and cite that evidence.
 
 Do not infer capabilities from aspirations or invent proof.
 
