@@ -285,6 +285,7 @@ from plugins, so in Codex these skills use Codex's own subagents.
 | [`explainer-video-create`](plugins/yarstack/skills/explainer-video-create/SKILL.md) | Make a narrated animated video that explains how a feature works, based on investigated code. |
 | [`diagram-create`](plugins/yarstack/skills/diagram-create/SKILL.md) | Draw architecture, deployment, pipeline, and sequence diagrams from the code, with checked layout and one PNG per diagram. |
 | [`docs-review`](plugins/yarstack/skills/docs-review/SKILL.md) | Check or update documentation against actual behavior: after a change, across a document set, under `docs/context/`, or for one product journey. |
+| [`pr-description-write`](plugins/yarstack/skills/pr-description-write/SKILL.md) | Write a pull request description in the author's voice from an investigation of the change, then check it against the evidence. |
 | [`text-improve`](plugins/yarstack/skills/text-improve/SKILL.md) | Rewrite technical prose for clarity while preserving meaning. |
 | [`marketing-claims-review`](plugins/yarstack/skills/marketing-claims-review/SKILL.md) | Check or rewrite product claims against what the product does. |
 

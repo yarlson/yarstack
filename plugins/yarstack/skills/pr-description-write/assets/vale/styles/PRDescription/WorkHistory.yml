@@ -1,0 +1,22 @@
+extends: existence
+message: "'%s' tells the history of the work. Describe the change and its evidence instead."
+level: suggestion
+ignorecase: true
+tokens:
+  - I tried
+  - we tried
+  - initially
+  - at first
+  - it turned out
+  - turns out
+  - after (?:some )?investigat\w+
+  - I noticed
+  - we noticed
+  - I discovered
+  - we discovered
+  - while working on
+  - dead end
+  - first attempt
+  - in this session
+  - as discussed (?:earlier|above)
+  - previous version of this PR

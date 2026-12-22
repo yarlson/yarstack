@@ -1,0 +1,6 @@
+extends: occurrence
+message: "This paragraph has more than 100 words. Split it or cut what the reviewer does not need."
+level: suggestion
+scope: paragraph
+max: 100
+token: '\b(\w+)\b'
