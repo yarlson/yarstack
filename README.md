@@ -68,6 +68,14 @@ agy plugin install https://github.com/yarlson/yarstack/tree/main/plugins/yarstac
 pi install git:github.com/yarlson/yarstack
 ```
 
+To let skills hand work to the reviewer agent, also install
+[pi-subagents](https://github.com/nicobailon/pi-subagents). The skills work
+without it.
+
+```sh
+pi install npm:pi-subagents
+```
+
 ### Try your first skill
 
 Open a repository with local changes and ask your agent:
