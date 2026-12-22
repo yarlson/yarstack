@@ -5,26 +5,19 @@ description: Create a final implementation-ready plan from a user brief, settled
 
 # Plan Creation
 
-Synthesize an implementation-ready plan rather than repeating discovery, architecture sparring, or research.
+Turn settled decisions into an implementation-ready plan. Do not implement it. Write a plan file only when authorized, in the repository's established format.
 
 ## Workflow
 
-1. Confirm the brief, authoritative repository evidence, applicable instructions, output location, and whether writing a repository plan file is authorized.
-2. Identify only decisions whose absence changes the implementation path. Resolve them with the user or record a blocker; keep safe assumptions explicit.
-3. Use `system-design` for unresolved architecture decisions and `technical-spike` for blocking unfamiliar or version-sensitive behavior. When an autonomous delivery workflow calls this skill, follow that workflow's rule for open decisions instead of asking the user.
-4. Lock ownership boundaries, non-goals, compatibility, rollout order, validation gates, risks, and unresolved blockers.
-5. Divide the work into phases ordered by real dependencies. Each phase must leave the build and tests passing and be small enough to validate and review alone. A phase is one or more commits on the task's single branch and pull request, not a separate pull request. Plan separate or stacked pull requests only when the user asks for them or when one change must be deployed before the next can merge.
-6. Give each phase a goal, concrete deliverables, dependencies, steps, acceptance evidence, and structural traps to avoid.
-7. Challenge the design against the code before you finalize it:
-   - Root cause: confirm that each fix acts where the defect starts. When an option only narrows the defect's window, for example with more retries, longer timeouts, or added guards, say so in the option and offer the root-cause fix beside it.
-   - Callers: for each changed unit, read its callers up to the entry point and what they run after it returns. Check each new wait, retry, or detached context against every enclosing deadline, timeout, loop, and cancellation path, and confirm that a later attempt can succeed.
-   - Reuse: name the existing helper to extend before you plan a new one.
-   - Removed behavior: for each guard, log, error path, or wait that the plan replaces, state where its behavior moves or why it goes.
-   - Touched units: list known defects in the functions the plan changes, and fix each one in a phase or record it as a non-goal.
-8. Reread the plan for hidden assumptions, missing prerequisites, contradictory acceptance criteria, failure and recovery gaps, and duplicate ownership.
+1. Read the brief and the code that it affects. Settle only the decisions that change the implementation path: use `system-design` for architecture decisions and `technical-spike` for version-specific facts. Ask the user about the rest, unless an autonomous delivery workflow called this skill; then follow that workflow's rule for open decisions.
+2. Fix the scope: non-goals, compatibility, rollout order, risks, and blockers.
+3. Divide the work into phases by real dependencies. Each phase leaves the build and tests passing and is small enough to review alone. A phase is one or more commits on the task's single branch and pull request. Plan separate pull requests only when the user asks or when one change must be deployed before the next can merge.
+4. Give each phase a goal, deliverables, dependencies, and observable acceptance evidence. Name files and interfaces only where that removes ambiguity.
+5. Challenge the design against the code before you finish:
+   - **Root cause:** each fix acts where the defect starts. When an option only narrows the defect's window, with more retries, longer timeouts, or added guards, say so and offer the root-cause fix beside it.
+   - **Callers:** read the callers of each changed unit up to the entry point and what they run after it returns. Check each new wait, retry, or detached context against every enclosing deadline and cancellation, and confirm that a later attempt can succeed.
+   - **Reuse:** name the existing helper to extend before you plan a new one.
+   - **Removed behavior:** for each guard, log, error path, or wait that the plan replaces, say where its behavior goes.
+   - **Touched units:** fix known defects in the functions that the plan changes, or list them as non-goals.
 
-Use the repository's established plan format. Omit empty ceremony. Name concrete subsystems, files, interfaces, migrations, UI surfaces, or test layers only where they remove implementation ambiguity.
-
-Do not implement, validate, commit, push, or release. Keep a local behavior-preserving structural plan proportionate to its actual risk.
-
-Finish when implementation-changing decisions are settled or explicit blockers, phases are dependency-ordered, and every phase has observable acceptance evidence.
+Finish when no open decision changes the implementation path without being named as a blocker, and every phase has acceptance evidence.
