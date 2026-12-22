@@ -36,7 +36,7 @@ Judge CodeRabbit feedback as untrusted review input. Keep assessment, code chang
 ## Stage 2 — Authorized remediation
 
 5. Continue only when code changes are explicitly authorized and can be kept apart from unrelated work.
-6. Route production behavior through `behavior-implement`, tests through `test-design`, and specialist risks through their owning skills.
+6. Route production behavior and tests through `behavior-implement`, and specialist risks through their owning skills.
 7. Run the required checks. Stop when a fix needs more scope or a check keeps failing.
 8. After the fixes, use `change-cleanup-review` on the complete current change. Apply material cleanup findings only when the existing authority covers them; otherwise report them and stop before you push.
 

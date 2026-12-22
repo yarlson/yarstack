@@ -30,7 +30,7 @@ Gather reproducible evidence from a terminal-hosted interface without changing p
 6. Check interrupts, cleanup, exit status, hangs, and terminal restoration only where they matter to the contract.
 7. Clean up only the sessions, processes, and files that this workflow created.
 
-Keep verification read-only unless the parent task separately authorizes implementation. Use `behavior-implement` and `test-design` for fixes or regression tests. Do not send credentials or destructive commands, keep sensitive transcripts, or leave one-off harness code in the repository.
+Keep verification read-only unless the parent task separately authorizes implementation. Use `behavior-implement` for fixes or regression tests. Do not send credentials or destructive commands, keep sensitive transcripts, or leave one-off harness code in the repository.
 
 ## Result
 

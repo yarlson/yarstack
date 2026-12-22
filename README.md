@@ -251,13 +251,12 @@ from plugins, so in Codex these skills use Codex's own subagents.
 | [`system-design`](plugins/yarstack/skills/system-design/SKILL.md) | Design a system or feature around current requirements, settle open decisions, or compare bold alternatives. |
 | [`technical-spike`](plugins/yarstack/skills/technical-spike/SKILL.md) | Resolve one technical uncertainty about an external tool or specific version that blocks the work. |
 | [`plan-create`](plugins/yarstack/skills/plan-create/SKILL.md) | Turn settled decisions into ordered implementation phases. |
-| [`test-design`](plugins/yarstack/skills/test-design/SKILL.md) | Design repeatable tests for the behavior and failure cases that matter to the change. |
 
 ### Implement and verify
 
 | Skill | Use it to |
 | --- | --- |
-| [`behavior-implement`](plugins/yarstack/skills/behavior-implement/SKILL.md) | Write a failing test, implement the behavior, and refactor with checks passing. |
+| [`behavior-implement`](plugins/yarstack/skills/behavior-implement/SKILL.md) | Write a failing test, implement the behavior, and refactor with checks passing, or write only the tests. |
 | [`go-code-reduce`](plugins/yarstack/skills/go-code-reduce/SKILL.md) | Reduce Go code without changing its behavior or making it harder to maintain. |
 | [`skill-optimize`](plugins/yarstack/skills/skill-optimize/SKILL.md) | Reduce an existing skill's context cost without weakening its behavior or outcome. |
 | [`cli-control`](plugins/yarstack/skills/cli-control/SKILL.md) | Verify CLI or TUI behavior in a real terminal. |

@@ -18,7 +18,7 @@ Own end-to-end draft-PR publication after implementation, validation, and review
 7. Use `change-cleanup-review` on the complete staged change and proposed PR presentation. Stop and report material cleanup findings unless the parent request separately authorizes repair. After an authorized repair, restage the exact scope and rerun invalidated checks and prose improvement.
 8. Commit using repository conventions and push with an upstream when needed.
 9. Check whether a pull request already exists for the branch with `gh pr view --json url,isDraft`; if one exists, update it instead of opening another. Otherwise run `gh pr create --draft --base <base> --title <title> --body-file <file>`. Monitor the checks for the pushed commit with `gh pr checks <number> --watch --fail-fast` under the host's command timeout.
-10. Diagnose failures from logs. Route behavior changes through `behavior-implement` and `test-design`, and specialist failures through their owning workflow; verify, rerun `change-cleanup-review` when corrections materially move the change, then commit and push only scoped corrections.
+10. Diagnose failures from logs. Route behavior changes through `behavior-implement`, and specialist failures through their owning workflow; verify, rerun `change-cleanup-review` when corrections materially move the change, then commit and push only scoped corrections.
 11. Stop when checks pass, the user permits cancellation, a concrete external blocker prevents progress, or three fix cycles for the same failing check have not fixed it.
 
 Do not rewrite history, force-push, merge, mark ready, release, weaken tests, disable validation, expose secrets, or override repository PR conventions.
