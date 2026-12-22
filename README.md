@@ -258,7 +258,6 @@ from plugins, so in Codex these skills use Codex's own subagents.
 | --- | --- |
 | [`behavior-implement`](plugins/yarstack/skills/behavior-implement/SKILL.md) | Write a failing test, implement the behavior, and refactor with checks passing, or write only the tests. |
 | [`go-code-reduce`](plugins/yarstack/skills/go-code-reduce/SKILL.md) | Reduce Go code without changing its behavior or making it harder to maintain. |
-| [`skill-optimize`](plugins/yarstack/skills/skill-optimize/SKILL.md) | Reduce an existing skill's context cost without weakening its behavior or outcome. |
 | [`cli-control`](plugins/yarstack/skills/cli-control/SKILL.md) | Verify CLI or TUI behavior in a real terminal. |
 | [`ui-control`](plugins/yarstack/skills/ui-control/SKILL.md) | Verify browser, desktop, or Electron behavior through the interface. |
 
@@ -273,7 +272,6 @@ from plugins, so in Codex these skills use Codex's own subagents.
 | [`ci-review`](plugins/yarstack/skills/ci-review/SKILL.md) | Audit CI workflows and the checks they provide. |
 | [`infra-review`](plugins/yarstack/skills/infra-review/SKILL.md) | Review infrastructure changes for mistakes in deployment targets, state, cost, availability, or recovery. |
 | [`rollout-readiness-review`](plugins/yarstack/skills/rollout-readiness-review/SKILL.md) | Check deployment and recovery procedures, including rollback and how operators detect failures. |
-| [`crap-index-assess`](plugins/yarstack/skills/crap-index-assess/SKILL.md) | Assess which methods are risky to change using code complexity and test coverage. |
 | [`tech-debt-audit`](plugins/yarstack/skills/tech-debt-audit/SKILL.md) | Find, verify, and rank technical debt across a repository or subsystem. |
 | [`change-cleanup-review`](plugins/yarstack/skills/change-cleanup-review/SKILL.md) | Find unnecessary changes and checks that do not prove their claims before human review. |
 | [`coderabbit-triage`](plugins/yarstack/skills/coderabbit-triage/SKILL.md) | Judge unresolved CodeRabbit feedback before acting on it. |
@@ -299,7 +297,6 @@ from plugins, so in Codex these skills use Codex's own subagents.
 | [`jira-issue-deliver`](plugins/yarstack/skills/jira-issue-deliver/SKILL.md) | Implement a Jira issue, resolve requested automated review feedback, and open a ready pull request with passing checks. |
 | [`plan-deliver`](plugins/yarstack/skills/plan-deliver/SKILL.md) | Implement an approved plan without a Jira issue, resolve requested automated review feedback, and open a ready pull request with passing checks. |
 | [`roadmap-task-deliver`](plugins/yarstack/skills/roadmap-task-deliver/SKILL.md) | Implement the next eligible roadmap task, merge its reviewed pull request after checks pass, and update the task status. |
-| [`phase-commit`](plugins/yarstack/skills/phase-commit/SKILL.md) | Create one explicitly requested local commit. |
 | [`pr-draft`](plugins/yarstack/skills/pr-draft/SKILL.md) | Commit and push completed work, open a draft pull request, and follow its CI checks. |
 
 </details>
