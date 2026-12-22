@@ -77,7 +77,8 @@ skill into the same section template.
   action, or a choice that the agent would not make by itself. Give the reason in a
   short clause when it is not obvious.
 - State each rule once, in the skill that owns it. When a skill calls another
-  skill, do not restate that skill's steps or limits.
+  skill, do not restate its steps. Repeat only a short limit whose breach would do
+  damage, such as never force-pushing, because agents often skip the called skill.
 - Prefer repository evidence and observable behavior over assumptions.
 - Preserve user authorization boundaries for commits, pushes, network access,
   external writes, destructive actions, and subagent use.
