@@ -9,9 +9,9 @@ Gather reproducible evidence from a terminal-hosted interface without changing p
 
 ## Workflow
 
-1. Identify the command, the working directory, the terminal conditions, and the observable contract.
-2. Choose the method. Run ordinary output and exit-status checks directly or through the repository's tests. A command run through a pipe has no terminal, and many programs then skip prompts, colors, or line editing, so piped output does not prove terminal behavior. Use a pseudo-terminal for prompts, interactive input, signals, resizing, hangs, or restoration.
-3. Bound every run with the host's command timeout or `timeout`, so a hang becomes evidence instead of a stuck session.
+1. Identify the command, the terminal conditions, and the behavior to prove.
+2. Run ordinary output and exit-status checks directly. Use a pseudo-terminal for prompts, interactive input, signals, resizing, hangs, or restoration. Many programs behave differently when piped, so piped output does not prove terminal behavior.
+3. Give every run a timeout, so that a hang becomes evidence instead of a stuck session.
 4. Prefer an existing trusted harness. Otherwise use `tmux` as the pseudo-terminal:
 
    ```sh
@@ -26,11 +26,10 @@ Gather reproducible evidence from a terminal-hosted interface without changing p
    ```
 
    Wait for a state by polling `capture-pane` for the expected text with a bounded number of attempts, not by fixed sleeps.
-5. Drive one action at a time, and capture the smallest transcript or measurement that proves or disproves the behavior.
-6. Check interrupts, cleanup, exit status, hangs, and terminal restoration only where they matter to the contract.
-7. Clean up only the sessions, processes, and files that this workflow created.
+5. Drive one action at a time, and keep the smallest transcript that proves or disproves the behavior.
+6. Remove only the sessions, processes, and files that this workflow created.
 
-Keep verification read-only unless the parent task separately authorizes implementation. Use `behavior-implement` for fixes or regression tests. Do not send credentials or destructive commands, keep sensitive transcripts, or leave one-off harness code in the repository.
+Do not change production code unless the parent task authorizes it; then use `behavior-implement`. Do not send credentials or destructive commands.
 
 ## Result
 

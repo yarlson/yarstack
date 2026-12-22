@@ -5,20 +5,14 @@ description: Audit or, when authorized, rewrite persuasive product claims agains
 
 # Marketing Claims Review
 
-Own claim substantiation, positioning, comparisons, and first-visitor clarity regardless of file location.
+Check that product claims are true and that a first-time visitor understands them. Audit only, unless a rewrite is authorized.
 
-## Workflow
+1. Establish what the product does from code and runtime evidence, not from marketing text, demos, or the roadmap.
+2. Classify each material claim as `accurate`, `unclear`, `unsupported`, `exaggerated`, `stale`, or `false`. A number is accurate only when its data, method, and measured version exist. A claim about another product stays unverified without current, authoritative public evidence, which you cite.
+3. Check whether a first-time visitor can tell what the product is, who it is for, how it works, how it differs, its limits, and what to do next.
+4. For each problem, cite the evidence and recommend `rewrite`, `qualify`, `move`, `remove`, or `prove`.
+5. In an authorized rewrite, keep shipped, partial, experimental, and planned behavior distinct. Use `text-improve` without weakening the qualifications.
 
-1. Confirm pages, audience, and audit-only or authorized rewrite mode.
-2. Build a capability map with implementation and runtime evidence taking precedence over marketing prose, demos, and roadmap material.
-3. Classify material claims as `accurate`, `unclear`, `unsupported`, `exaggerated`, `stale`, or `false`. A performance, scale, or adoption number is `accurate` only when its source exists: the benchmark or data, its method, and the version measured.
-4. Test whether a first-time visitor can identify the product, intended user, problem, mechanism, difference, limitations, and next action.
-5. For each problematic claim, cite evidence and recommend `keep`, `rewrite`, `move`, `remove`, `qualify`, or `prove`.
-6. Rewrite only when authorized, preserving distinctions between shipped, partial, experimental, planned, and unsupported behavior.
-7. After an authorized rewrite, use `text-improve` to improve the prose without weakening substantiation, necessary qualifications, or intentional voice.
+Never infer a capability from an aspiration or invent proof. Use `docs-review` for the structure and accuracy of other repository documents.
 
-Use `docs-review` for the structure and accuracy of other repository documents. Mark a comparative claim about another product unverified unless current, authoritative public evidence supports it, and cite that evidence.
-
-Do not infer capabilities from aspirations or invent proof.
-
-Finish with scoped claims, evidence, dispositions, authorized edits, and unresolved proof needs.
+Report the claims with their evidence and recommendation, any edits, and the claims that still need proof.
