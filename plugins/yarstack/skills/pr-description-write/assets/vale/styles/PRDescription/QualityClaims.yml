@@ -1,0 +1,20 @@
+extends: existence
+message: "'%s' claims quality. Give the evidence instead."
+level: warning
+ignorecase: true
+tokens:
+  - robust(?:ly)?
+  - seamless(?:ly)?
+  - comprehensive(?:ly)?
+  - elegant(?:ly)?
+  - powerful
+  - cutting-edge
+  - state-of-the-art
+  - best-in-class
+  - world-class
+  - battle-tested
+  - production-ready
+  - "blazing(?:ly)?(?: fast)?"
+  - bulletproof
+  - rock-solid
+  - enterprise-grade

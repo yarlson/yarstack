@@ -20,7 +20,7 @@
 ## Engineering guidance
 
 - Treat `plugins/yarstack/agent-guidance/engineering-standards/standards.md` as the canonical source for the installed global guidance.
-- Preserve the guidance text unless the user explicitly requests prompt changes. When a rule changes, update its evidence entry in `plugins/yarstack/agent-guidance/engineering-standards/README.md`.
+- Preserve the guidance text unless the user explicitly requests prompt changes. When you add or change a rule whose reason is not obvious, record the reason in `plugins/yarstack/agent-guidance/engineering-standards/README.md`.
 - Preserve installer idempotency, existing symlinks, preflight rejection of dangling symlinks, and backups before replacing differing files.
 - Keep guidance installation explicit. Do not convert it into an automatic hook, startup action, or implicit plugin side effect.
 

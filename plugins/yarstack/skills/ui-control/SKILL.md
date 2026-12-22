@@ -5,20 +5,16 @@ description: Verify graphical browser, desktop, or Electron behavior through the
 
 # UI Control
 
-Gather reproducible evidence from the actual graphical surface without changing production behavior.
+Verify behavior through the real graphical interface, without changing production code.
 
-## Workflow
+1. Identify the surface, the build or session, and the behavior to prove. Reuse the running surface when it is the target.
+2. In a real authenticated session, an action can be an external write. Perform only the interactions that the user asked you to verify, through the interface. Without explicit authority, do not submit valid data, send, purchase, delete, or change settings beyond them, and never send requests directly to the server.
+3. Use the repository's harness first, then the host's browser tools, or Playwright when it is already installed. Do not install automation for a one-off probe. Locate controls by role, label, or stable identifier.
+4. After each action, wait for its observable result, not a fixed delay.
+5. Capture the smallest evidence that shows the behavior in the running interface. Markup or source code does not show behavior.
+6. Check loading, empty, error, keyboard, focus, and responsive states only when they matter to the contract.
+7. Remove only what this workflow created, and do not keep sensitive evidence.
 
-1. Identify the target surface, build or session, and observable contract.
-2. Reuse the authorized running or authenticated surface when it is the target. Start a local app only when necessary and authorized. In a real authenticated session, an action can be an external write. Perform the interactions the user asked you to verify through the interface, such as submitting a form with invalid input to see it rejected. Never send requests directly to the server, and do not submit valid data, send, purchase, delete, or change settings beyond those interactions without explicit authority.
-3. Prefer existing repository harnesses. Otherwise use the host's browser tools, or Playwright when it is already installed; do not install automation for a one-off probe. Locate controls by stable roles, labels, identifiers, or application markers.
-4. Perform only actions needed for the requested behavior or a concrete risk. After each action, wait for its observable result instead of a fixed delay, and confirm it before the next action.
-5. Capture the smallest relevant screenshot, accessibility output, console entry, network evidence, or trace from the running interface. Markup or source code alone does not show behavior: observe it.
-6. Check loading, empty, error, keyboard, focus, responsive, and cleanup states only when material to the contract.
-7. Clean up only servers, profiles, sessions, and artifacts created by this workflow.
+Use `behavior-implement` for authorized fixes, and `code-review` for evidence sufficiency.
 
-Keep verification read-only unless the parent task separately authorizes implementation. Use `behavior-implement` for fixes, `phase-validate` for contract acceptance, and `test-gap-review` for evidence sufficiency.
-
-Do not retain sensitive evidence, use stale selectors, or terminate user-owned resources.
-
-Finish with the surface tested, actions, observed result, retained evidence, and blockers or limitations. Label a general rule you infer from the observations, such as how a filter matches, as an inference, and name the inputs you tried.
+Report the surface, the actions, the observed result, the evidence, and the limits. Label a general rule that you infer from observations as an inference, and name the inputs you tried.

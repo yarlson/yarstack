@@ -1,0 +1,20 @@
+extends: existence
+message: "'%s' states a result. Give the measurement or test that shows it, or remove it."
+level: warning
+ignorecase: true
+tokens:
+  - zero overhead
+  - no overhead
+  - no performance impact
+  - no impact on performance
+  - negligible
+  - fully tested
+  - thoroughly tested
+  - well tested
+  - 100% safe
+  - completely safe
+  - guarantees?
+  - always works
+  - never fails
+  - should be safe
+  - should not affect

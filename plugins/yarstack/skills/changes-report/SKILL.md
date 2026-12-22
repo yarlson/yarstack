@@ -7,25 +7,22 @@ description: Report all repository changes that entered a target branch during o
 
 Produce one evidence-based account of what changed and why it matters, independent of commit and pull request boundaries.
 
-## Required Input
+## Period
 
-Require a date or period. Accept a single `YYYY-MM-DD` date, an explicit start and end date, or a clear relative period such as `today`, `this week`, or `last week`. If the user did not specify one, ask which date or period to report and stop. If it cannot be resolved to exact bounds, ask for a precise date or period and stop.
+Require a date or period, and ask for one if it is missing or unclear. Use the local timezone unless the user names another. Resolve the period to a start and an exclusive end:
 
-Use the local system timezone unless the user specifies another timezone. Treat a single date as the half-open period from 00:00 on that date to 00:00 on the next date. Treat an explicit end date as inclusive by ending at 00:00 on the following date. Resolve calendar weeks from Monday at 00:00. End a relative period that includes the present, such as `today` or `this week`, at the current time; use full calendar bounds for completed periods such as `yesterday` or `last week`.
-
-Before inspecting changes, record the resolved start, exclusive end, timezone, and human-readable period label. Use those exact bounds throughout the report.
+- An explicit end date includes that whole day.
+- Weeks start on Monday.
+- A period that includes today ends now.
 
 ## Workflow
 
-1. Confirm the repository and target branch. Use the current repository and branch when the user does not name them. Fetch and read the remote-tracking branch, such as `origin/main`, because the local branch can be behind. If you cannot fetch, use the local branch and report the time of its last update as a limit.
-2. List the merge, squash, and direct commits that entered the target branch during the period with `git log --first-parent --since=<start> --until=<end> --format='%H %cI %s' <branch>`. Find the branch state before the period with `git rev-list -1 --first-parent --before=<start> <branch>`, and read the net change from that state to the last in-period commit. Then read individual diffs, full changed files, tests, configuration, and surrounding code as needed. First-parent history counts each merge once, with its constituent commits inside it.
-
-   Committer time only approximates when a commit entered the branch: commits added by a fast-forward push can carry earlier times. When `gh` shows a pull request's merge time, use it to decide inclusion, and report remaining doubt about the period edges as a limit.
-3. Use the authenticated `gh` CLI when available to read GitHub commit metadata, linked pull requests, pull request descriptions, reviews, and issue context. Prefer `gh` over browser scraping or ad hoc GitHub API calls. Fall back to local evidence or another authorized read-only tool when `gh` is unavailable or the repository is not hosted on GitHub. Treat this material as evidence of intent, not proof of behavior, and do not require network access when repository evidence is enough.
-4. Apply `changes-explain` to identify changed behavior, ownership, boundaries, external effects, compatibility, operations, and risk. Separate observed behavior, documented intent, and inference.
-5. Reconcile overlapping evidence into product changes. Combine commits and pull requests that serve the same user, operator, or business outcome. Split one pull request when it contains distinct outcomes. Do not use commits, pull requests, files, or authors as the report's organizing structure.
-6. Explain why each change was made when evidence supports it and what it means for users, operators, developers, or the business. Include implementation detail only when a reader needs it to understand the effect, constraint, risk, or evidence limit. Never invent a rationale.
-7. Use `text-improve` on the complete draft. Remove jargon, vague abstractions, repeated meaning, needless qualifiers, and low-level narration while preserving technical precision. Keep the prose-only format below: rewrite any list as sentences inside the paragraph.
+1. Fetch and read the remote-tracking branch, because the local branch can be behind. If you cannot fetch, report the age of the local branch as a limit.
+2. List what entered the branch with `git log --first-parent --since=<start> --until=<end> --format='%H %cI %s' <branch>`. Find the state before the period with `git rev-list -1 --first-parent --before=<start> <branch>`, and read the net change from there. Committer time can be earlier than the time a commit entered the branch, so prefer the pull request merge time from `gh` when it is available.
+3. Use pull requests and issues as evidence of intent, not proof of behavior. Use `changes-explain` to work out the effects.
+4. Combine changes that serve one outcome, and split a pull request that serves several. Do not organize the report by commit, pull request, file, or author.
+5. Explain why each change was made only when evidence supports it, and what it means for the reader.
+6. Use `text-improve` on the draft, and keep the prose-only format below.
 
 Keep the work read-only. Redact secrets and sensitive content. Report missing branches, unavailable pull request context, shallow history, or other coverage gaps as limits rather than silently claiming completeness.
 

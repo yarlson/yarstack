@@ -1,0 +1,15 @@
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: suggestion
+ignorecase: true
+swap:
+  leverage[sd]?: use
+  utiliz(?:e|es|ed|ing): use
+  in order to: to
+  make use of: use
+  is able to: can
+  are able to: can
+  prior to: before
+  due to the fact that: because
+  a number of: some
+  facilitate[sd]?: help

@@ -1,0 +1,18 @@
+extends: existence
+message: "'%s' is filler. Start with what changes and why."
+level: suggestion
+ignorecase: true
+tokens:
+  - this (?:PR|pull request) (?:introduces|aims to|adds support for)
+  - in summary
+  - in conclusion
+  - it is worth noting
+  - it should be noted
+  - basically
+  - simply
+  - obviously
+  - clearly
+  - essentially
+  - very
+  - really
+  - quite

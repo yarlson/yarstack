@@ -22,8 +22,8 @@ to use its instructions with your repository and available tools.
 - `behavior-implement` looks for existing code, standard-library solutions, and
   native platform features before writing new code. It starts product changes
   with a failing test.
-- `phase-validate` checks each acceptance criterion against the implementation
-  and test results. It identifies criteria that remain unverified.
+- `plan-deliver` checks each requirement in the plan against evidence that would
+  fail if the requirement were not met. It reports what remains unverified.
 - `code-review` checks suspected defects against the source before reporting
   them as findings. Each finding must describe a concrete failure scenario.
 
@@ -116,16 +116,14 @@ Use Yarstack's plan-create skill to turn the agreed design into a plan at
 docs/usage-limits-plan.md, with ordered phases and acceptance checks.
 ```
 
-Then work through one phase at a time:
+Then have the agent deliver the plan as one pull request:
 
 ```text
-Use Yarstack's phase-implement skill to implement phase 1 of docs/usage-limits-plan.md.
-Use Yarstack's phase-validate skill to check phase 1 against the plan.
-Use Yarstack's phase-review skill to review phase 1 for structural regressions.
+Use Yarstack's plan-deliver skill to deliver docs/usage-limits-plan.md. You may
+commit, push, open the pull request, fix CI, and resolve review threads.
 ```
 
-Send one request at a time. After each step finishes, send the next one. Use
-`architecture-refine` if you still need to settle a design decision.
+Use `system-design` if you still need to settle a design decision.
 
 Use a phased plan when the work needs separate implementation steps. For a
 focused bug fix, start with `behavior-implement`.
@@ -135,7 +133,7 @@ focused bug fix, start with `behavior-implement`.
 | Your question | Skill |
 | --- | --- |
 | Can this change let one tenant access another tenant's data? | [`security-review`](plugins/yarstack/skills/security-review/SKILL.md) |
-| Do these tests prove retries and partial failure behave correctly? | [`test-gap-review`](plugins/yarstack/skills/test-gap-review/SKILL.md) |
+| Do these tests prove retries and partial failure behave correctly? | [`code-review`](plugins/yarstack/skills/code-review/SKILL.md) |
 | Can we roll this change out and recover if it fails? | [`rollout-readiness-review`](plugins/yarstack/skills/rollout-readiness-review/SKILL.md) |
 | Does CI actually check the behavior we depend on? | [`ci-review`](plugins/yarstack/skills/ci-review/SKILL.md) |
 | What does this branch change, and why? | [`changes-explain`](plugins/yarstack/skills/changes-explain/SKILL.md) |
@@ -171,10 +169,9 @@ Skills apply to individual tasks. You can also install the bundled
 [engineering standards](plugins/yarstack/agent-guidance/engineering-standards/)
 as global guidance. They tell the agent to stay within its authority, read the
 code before changing it, add as little as possible, preserve contracts, handle
-failure paths, and prove behavior with checks that can fail. They also cover
-safe state changes, trust boundaries, naming, comments, and technical writing.
-The directory's README links each rule to its sources and says which rules rest
-on measured evidence and which on judgment.
+failures, and prove behavior with checks that can fail. They also cover comments,
+technical writing, and reports. The directory's README gives the reasons that are
+not obvious.
 
 The plugin does not install these global instructions. To preview the exact
 text, clone this repository and run:
@@ -250,24 +247,16 @@ from plugins, so in Codex these skills use Codex's own subagents.
 | --- | --- |
 | [`system-investigate`](plugins/yarstack/skills/system-investigate/SKILL.md) | Explain existing behavior and recommend a change when the evidence supports it. |
 | [`bug-report-reproduce`](plugins/yarstack/skills/bug-report-reproduce/SKILL.md) | Reproduce a reported problem with synthetic data, prove the cause, and record a narrated walkthrough. |
-| [`system-design`](plugins/yarstack/skills/system-design/SKILL.md) | Design a system or feature around current requirements and constraints. |
-| [`architecture-refine`](plugins/yarstack/skills/architecture-refine/SKILL.md) | Settle open architecture decisions before planning. |
-| [`alternatives-explore`](plugins/yarstack/skills/alternatives-explore/SKILL.md) | Compare different ways to solve the problem and propose a test for the recommendation. |
+| [`system-design`](plugins/yarstack/skills/system-design/SKILL.md) | Design a system or feature around current requirements, settle open decisions, or compare bold alternatives. |
 | [`technical-spike`](plugins/yarstack/skills/technical-spike/SKILL.md) | Resolve one technical uncertainty about an external tool or specific version that blocks the work. |
 | [`plan-create`](plugins/yarstack/skills/plan-create/SKILL.md) | Turn settled decisions into ordered implementation phases. |
-| [`plan-update`](plugins/yarstack/skills/plan-update/SKILL.md) | Fix incorrect phase order, prerequisites, or checks when implementation exposes them. |
-| [`test-design`](plugins/yarstack/skills/test-design/SKILL.md) | Design repeatable tests for the behavior and failure cases that matter to the change. |
 
 ### Implement and verify
 
 | Skill | Use it to |
 | --- | --- |
-| [`behavior-implement`](plugins/yarstack/skills/behavior-implement/SKILL.md) | Write a failing test, implement the behavior, and refactor with checks passing. |
-| [`phase-implement`](plugins/yarstack/skills/phase-implement/SKILL.md) | Implement one selected phase from a plan. |
-| [`phase-validate`](plugins/yarstack/skills/phase-validate/SKILL.md) | Check a phase against its acceptance criteria and fix what fails to meet them. |
-| [`phase-review`](plugins/yarstack/skills/phase-review/SKILL.md) | Check a validated phase for new problems in code structure. |
+| [`behavior-implement`](plugins/yarstack/skills/behavior-implement/SKILL.md) | Write a failing test, implement the behavior, and refactor with checks passing, or write only the tests. |
 | [`go-code-reduce`](plugins/yarstack/skills/go-code-reduce/SKILL.md) | Reduce Go code without changing its behavior or making it harder to maintain. |
-| [`skill-optimize`](plugins/yarstack/skills/skill-optimize/SKILL.md) | Reduce an existing skill's context cost without weakening its behavior or outcome. |
 | [`cli-control`](plugins/yarstack/skills/cli-control/SKILL.md) | Verify CLI or TUI behavior in a real terminal. |
 | [`ui-control`](plugins/yarstack/skills/ui-control/SKILL.md) | Verify browser, desktop, or Electron behavior through the interface. |
 
@@ -275,15 +264,13 @@ from plugins, so in Codex these skills use Codex's own subagents.
 
 | Skill | Use it to |
 | --- | --- |
-| [`code-review`](plugins/yarstack/skills/code-review/SKILL.md) | Assign agents to review specific risks, then verify their findings. |
+| [`code-review`](plugins/yarstack/skills/code-review/SKILL.md) | Assign agents to review specific risks, including weak tests, then verify their findings. |
 | [`claude-review`](plugins/yarstack/skills/claude-review/SKILL.md) | Run an independent Claude Opus review, then check the findings locally. |
-| [`test-gap-review`](plugins/yarstack/skills/test-gap-review/SKILL.md) | Check whether tests and other evidence prove the intended behavior. |
 | [`security-review`](plugins/yarstack/skills/security-review/SKILL.md) | Trace a focused trust boundary or exploit path. |
 | [`dependency-review`](plugins/yarstack/skills/dependency-review/SKILL.md) | Check dependency provenance, version pinning, and reproducibility. |
 | [`ci-review`](plugins/yarstack/skills/ci-review/SKILL.md) | Audit CI workflows and the checks they provide. |
 | [`infra-review`](plugins/yarstack/skills/infra-review/SKILL.md) | Review infrastructure changes for mistakes in deployment targets, state, cost, availability, or recovery. |
 | [`rollout-readiness-review`](plugins/yarstack/skills/rollout-readiness-review/SKILL.md) | Check deployment and recovery procedures, including rollback and how operators detect failures. |
-| [`crap-index-assess`](plugins/yarstack/skills/crap-index-assess/SKILL.md) | Assess which methods are risky to change using code complexity and test coverage. |
 | [`tech-debt-audit`](plugins/yarstack/skills/tech-debt-audit/SKILL.md) | Find, verify, and rank technical debt across a repository or subsystem. |
 | [`change-cleanup-review`](plugins/yarstack/skills/change-cleanup-review/SKILL.md) | Find unnecessary changes and checks that do not prove their claims before human review. |
 | [`coderabbit-triage`](plugins/yarstack/skills/coderabbit-triage/SKILL.md) | Judge unresolved CodeRabbit feedback before acting on it. |
@@ -294,15 +281,12 @@ from plugins, so in Codex these skills use Codex's own subagents.
 | --- | --- |
 | [`changes-explain`](plugins/yarstack/skills/changes-explain/SKILL.md) | Explain a change's behavior, design decisions, and risks. |
 | [`changes-report`](plugins/yarstack/skills/changes-report/SKILL.md) | Report changes that entered a branch during a date or period. |
-| [`repo-context-document`](plugins/yarstack/skills/repo-context-document/SKILL.md) | Document how the system currently works under `docs/context/`. |
-| [`critical-journey-document`](plugins/yarstack/skills/critical-journey-document/SKILL.md) | Document how one actor completes a task, with links to the code and other evidence. |
 | [`explainer-video-create`](plugins/yarstack/skills/explainer-video-create/SKILL.md) | Make a narrated animated video that explains how a feature works, based on investigated code. |
 | [`diagram-create`](plugins/yarstack/skills/diagram-create/SKILL.md) | Draw architecture, deployment, pipeline, and sequence diagrams from the code, with checked layout and one PNG per diagram. |
-| [`docs-review`](plugins/yarstack/skills/docs-review/SKILL.md) | Audit or improve repository documentation against actual behavior. |
-| [`docs-drift-review`](plugins/yarstack/skills/docs-drift-review/SKILL.md) | Find documentation made inaccurate by the current change. |
+| [`docs-review`](plugins/yarstack/skills/docs-review/SKILL.md) | Check or update documentation against actual behavior: after a change, across a document set, under `docs/context/`, or for one product journey. |
+| [`pr-description-write`](plugins/yarstack/skills/pr-description-write/SKILL.md) | Write a pull request description in the author's voice from an investigation of the change, then check it against the evidence. |
 | [`text-improve`](plugins/yarstack/skills/text-improve/SKILL.md) | Rewrite technical prose for clarity while preserving meaning. |
 | [`marketing-claims-review`](plugins/yarstack/skills/marketing-claims-review/SKILL.md) | Check or rewrite product claims against what the product does. |
-| [`spec-update`](plugins/yarstack/skills/spec-update/SKILL.md) | Correct an inaccurate product, architecture, API, or behavior specification. |
 
 ### Refine issues and deliver work
 
@@ -313,7 +297,6 @@ from plugins, so in Codex these skills use Codex's own subagents.
 | [`jira-issue-deliver`](plugins/yarstack/skills/jira-issue-deliver/SKILL.md) | Implement a Jira issue, resolve requested automated review feedback, and open a ready pull request with passing checks. |
 | [`plan-deliver`](plugins/yarstack/skills/plan-deliver/SKILL.md) | Implement an approved plan without a Jira issue, resolve requested automated review feedback, and open a ready pull request with passing checks. |
 | [`roadmap-task-deliver`](plugins/yarstack/skills/roadmap-task-deliver/SKILL.md) | Implement the next eligible roadmap task, merge its reviewed pull request after checks pass, and update the task status. |
-| [`phase-commit`](plugins/yarstack/skills/phase-commit/SKILL.md) | Create one explicitly requested local commit. |
 | [`pr-draft`](plugins/yarstack/skills/pr-draft/SKILL.md) | Commit and push completed work, open a draft pull request, and follow its CI checks. |
 
 </details>

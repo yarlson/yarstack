@@ -15,13 +15,7 @@ Extract the project, feature, focus, audience, narration language, and output pa
 
 ### 2. Investigate the feature
 
-Run `system-investigate` on the feature in read-only mode. Record a short fact sheet in the scratch directory:
-
-- each mechanism, state change, rule, and failure path the video will show, with a `file:line` reference;
-- one concrete example from repository history, such as a real commit, PR, or log line, when one exists;
-- facts that the evidence does not settle.
-
-Narrate only facts from the sheet. Leave out inconclusive facts or present them as open questions.
+Use `system-investigate`, and record a short fact sheet in the scratch directory: each mechanism, rule, and failure path that the video will show, with a `file:line` reference, and one real example from the repository history when one exists. Narrate only facts from the sheet. Leave out inconclusive facts or present them as open questions.
 
 ### 3. Choose the voice
 
@@ -43,13 +37,7 @@ Require `ffmpeg` and `ffprobe`. Create an isolated environment in the scratch di
 
 ### 5. Write the storyboard and narration
 
-Plan 5 to 8 scenes. Give each scene one idea and split it into beats of 1 to 3 spoken sentences. A beat is the unit of audio-to-picture sync. A typical arc:
-
-1. Problem: show the failure that the feature prevents.
-2. Core rule: state the key invariant in one sentence.
-3. One scene for each mechanism.
-4. Failure and recovery paths.
-5. Recap: the invariant again, now earned.
+Plan 5 to 8 scenes. Give each scene one idea and split it into beats of 1 to 3 spoken sentences. A beat is the unit of audio-to-picture sync. A typical arc is the problem, the core rule in one sentence, one scene for each mechanism, the failure paths, and the rule again.
 
 Follow 3Blue1Brown style. Use a dark background and one visual metaphor for each idea. Build the picture step by step and use motion to show change. Give each color one meaning for the whole video. Keep text to short labels. Leave file paths and long hashes on screen only.
 

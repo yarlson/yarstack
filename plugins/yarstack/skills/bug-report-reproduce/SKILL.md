@@ -11,39 +11,29 @@ Turn one reported problem into a reproduction, a proven cause, and visual eviden
 
 ### 1. Read the report
 
-Read the report and its attachments through the available connector. If you cannot read the report, ask the user to paste it. Record:
+Record the symptom in the reporter's words and in observable terms, the exact messages, the environment, and the input shape. If you cannot read the report, ask the user to paste it. Do not write to its source.
 
-- the symptom in the reporter's words and in observable terms;
-- exact messages, errors, outputs, and screenshots;
-- the affected area, environment, input shape, and plan already agreed in the report.
+Record `git status --short` before you change anything. Cleanup restores this state.
 
-Do not write to the report's source. Draft any reply for the user to send.
+### 2. Trace the symptom to its cause
 
-Record `git status --short` before you change anything. Cleanup in step 8 restores this state.
-
-### 2. Trace the symptom to the code
-
-Start from the most specific observable detail in the report and follow the code that produces it, across process and service boundaries, to the decision that causes it. Record each step with `file:line`.
-
-State the working hypothesis and the strongest alternative. Keep the observed symptom separate from its cause; the place where a problem shows is often not where it starts.
+Start from the most specific observable detail and follow the code to the decision that causes it, with `file:line` for each step. State the working hypothesis and the strongest alternative. The place where a problem shows is often not where it starts.
 
 ### 3. Build synthetic input
 
-Never copy customer data, files, or identifiers into the repository, tests, recordings, or reports. Create a synthetic input with the same structure, format, and size class as the reported one, and keep it in the scratch directory.
+Match the structure, format, and size class of the reported input, and keep it in the scratch directory. Never copy customer data, files, or identifiers into the repository, tests, recordings, or reports.
 
 ### 4. Choose the environment
 
-Ask which environment to use only when the report and repository do not settle it. Respect organization policy and tool blocks: when tools or access are blocked for an environment, do not work around the block. Fall back to the closest local harness and record the gap as a limit.
+Use the environment that the report and repository indicate, and ask only when they do not settle it. When access is blocked, do not work around the block. Use the closest local harness and report the gap.
 
-### 5. Prove the behavior with a focused test
+### 5. Prove the cause with a temporary test
 
-Before any recording, write one temporary test at the narrowest unit that owns the behavior. Control inputs, timing, and external replies at the system boundary. Assert the observed sequence of states, including repeated paths. A passing test that shows the reported sequence proves the symptom; the recording only shows it.
-
-To prove the cause, change only the suspected cause, for example one input condition or a temporary one-line patch, and show that the symptom goes away. Revert the change. If the symptom stays, the hypothesis is wrong: test the alternative from step 2.
+Do this before any recording, because a recording shows the symptom but proves nothing. Test the narrowest unit that owns the behavior and assert the reported sequence of states. Then change only the suspected cause and show that the symptom goes away. Revert that change. If the symptom stays, the hypothesis is wrong: test the alternative.
 
 ### 6. Reproduce the symptom
 
-Reproduce in the repository's existing isolated harness or fixtures, with external replies stubbed at the boundary. Run the real feature, not a copy. Exaggerate the trigger only enough to make it visible. Use `ui-control` for graphical surfaces and `cli-control` for terminal surfaces.
+Run the real feature in the repository's existing harness, with external replies stubbed at the boundary. Exaggerate the trigger only enough to make it visible. Use `ui-control` for graphical surfaces and `cli-control` for terminals.
 
 ### 7. Record a narrated walkthrough
 
@@ -66,20 +56,14 @@ When the symptom has no browser surface, or the repository has no browser automa
 
 ### 8. Clean up
 
-Copy the recording script to the scratch directory, then delete the temporary test, harness entries, recording script, fixtures, and synthetic files from the repository. Stop servers and browsers that this workflow started. Confirm `git status` matches its state before the session.
+Move the recording script to the scratch directory, and remove every temporary file and server that this workflow created. Confirm that `git status` matches the recorded state.
 
 ### 9. Fix only on request
 
-When the user asks for a fix, work in a separate git worktree. Use `behavior-implement` with a regression test that fails on the default branch and passes with the fix, and run the repository's lint, type, and affected test suites. Use `pr-draft` to open a pull request only when the user also authorizes the commit, push, and pull request.
+Work in a separate git worktree. Use `behavior-implement` with a regression test that fails on the default branch. Use `pr-draft` only when the user also authorizes the commit, push, and pull request.
 
 ## Result
 
-Report:
-
-- the reproduction result and the evidence paths: walkthrough video, contact sheet, beat screenshots, and test output, plus the scratch paths of `narration.json` and the recording script for later edits;
-- the cause with `file:line` references, and how it produces the reported symptom;
-- what the reproduction proves and what it does not, such as synthetic data instead of the real environment, or paths shown in the test but not in the video;
-- the evidence that would settle each open question;
-- a draft reply to the report, not posted.
+Report the cause with `file:line` references and how it produces the symptom, the evidence paths (video, contact sheet, screenshots, test output, `narration.json`, and recording script), what the reproduction proves and does not prove, the evidence that would settle each open question, and a draft reply that you have not posted.
 
 Do not upload or share evidence unless the user asks.

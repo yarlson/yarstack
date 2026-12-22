@@ -6,7 +6,7 @@ for Codex and Claude Code.
 Reusable skills live under `skills/`. The read-only reviewer agent that
 delegating skills use in Claude Code lives under `agents/`. The canonical
 guidance text is `agent-guidance/engineering-standards/standards.md`, and the
-README beside it gives the evidence for each rule. A safe idempotent installer
+README beside it explains how to change it. A safe idempotent installer
 lives at `scripts/install-engineering-standards.sh`. Run the installer with
 `--print` to inspect the guidance without changing global files.
 

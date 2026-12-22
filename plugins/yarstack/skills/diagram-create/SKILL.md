@@ -130,29 +130,14 @@ the element and its coordinates. When a rule fails, it writes nothing. When
 text does not fit, it writes the HTML pages, so you can look at them, but no
 PNG.
 
-The package rejects at once:
+The build enforces the layout rules and names each violation, so sketch with these in mind:
 
-- a diagonal edge segment, or an edge that turns back on itself
-- an unknown node kind, edge color, or fragment operator
-- a title over 60 characters, an empty description, or a bad slug
-- a list node or zone too small for its content
-
-The build then checks:
-
-| Rule                | Limit                                                                                                                                             |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Grid                | Every node, zone, tab, frame, lifeline, guard, and waypoint is on the 4 px grid.                                                                  |
-| Margin              | Everything stays 40 px or more inside the canvas.                                                                                                 |
-| Loose ends          | Each edge end touches a node, a tab, a lifeline, or a frame.                                                                                      |
-| Transit             | No edge runs through a node, a tab, or a zone label.                                                                                              |
-| Parallel runs       | Different edges stay 12 px or more apart.                                                                                                         |
-| Attach points       | Edge ends on one side of a box are 12 px or more apart.                                                                                           |
-| Corners             | Each segment is long enough for its 8 px corners and arrowheads.                                                                                  |
-| Crossings           | The less important edge hops: dashed before solid, then muted, link, accent; on a tie, the later edge. A hop needs 16 px from a corner or an end. |
-| Labels              | A label does not touch a box, another label, or any stroke within 4 px.                                                                           |
-| Accents             | Focal nodes plus accent edges: 2 or fewer.                                                                                                        |
-| Pages               | Page file names and slugs are unique. Every icon file exists.                                                                                     |
-| Text fit (Chromium) | Every name, sublabel, tag, chip, and label fits its box, with real fonts.                                                                         |
+- Put every element and waypoint on the 4 px grid, 40 px or more inside the canvas.
+- Use only horizontal and vertical edge segments. Both ends of an edge must touch something.
+- Keep edges out of nodes and zone labels. Keep parallel edges and attach points 12 px or more apart.
+- Where edges cross, the less important one hops. A hop needs 16 px from a corner or an end.
+- Keep labels clear of boxes, strokes, and other labels.
+- Keep titles to 60 characters or fewer.
 
 After a build, it also warns about stale HTML or PNG files and unused icons.
 
@@ -167,12 +152,3 @@ The build cannot judge these. Check them on every changed diagram:
 - **Facts.** Can you trace every node and edge to the source of truth?
 - **Look.** Open each changed PNG. Is the main direction clear? Are the
   ports chosen well? Is each accent on the element that matters?
-
-## 9. Files
-
-| Path                          | Role                                                                           |
-| ----------------------------- | ------------------------------------------------------------------------------ |
-| `scripts/diagrams.py`         | Starter definitions: one architecture and one sequence example. Copy into `D`. |
-| `scripts/diagram/`            | The package. Copy into `D`.                                                    |
-| `references/drawing-api.md`   | The drawing API, node kinds, labels, and icons.                                |
-| `references/diagram-types.md` | Layout rules for each diagram type.                                            |
