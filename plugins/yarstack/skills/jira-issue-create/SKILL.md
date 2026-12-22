@@ -9,24 +9,16 @@ Create one Jira issue or a batch of issues with three plain ADF sections: Contex
 
 ## Inputs
 
-Extract these values from the request:
-
-- `project` (required): Jira project key, such as `DXAI`. Ask if missing.
-- `parent` (optional): Epic or parent key for the created issues.
-- `type` (optional): Work item type. Default to `Task`.
-- `content source` (optional): Local document, pasted text, or prose describing the issue or issues. For a batch, identify what defines one issue.
+The project key is required; ask if it is missing. The parent key is optional. The type defaults to `Task`. For a batch, identify what defines one issue.
 
 ## Workflow
 
 ### 1. Check authentication
 
-Run `acli auth status`. If authentication is missing, stop and ask the user to run `acli auth login`. Suggest `! acli auth login` when an interactive command is needed.
-
-Continue only when the output shows `✓ Authenticated` for the expected site.
+Continue only when `acli auth status` shows `✓ Authenticated` for the expected site. Otherwise stop and ask the user to run `acli auth login`.
 
 ### 2. Gather content
 
-- Read any referenced source document.
 - When a parent is given, fetch it for context and tone with `acli jira workitem view <EPIC> --json`.
 - Draft these sections for each issue:
   - **Context:** Explain why the issue exists, what it covers, and its role in the larger effort.
@@ -72,8 +64,6 @@ Run the script with `node <scratch-dir>/gen_issues.mjs`. Do not copy the helper 
 
 Do not add ADF `panel` nodes.
 
-Confirm that each output file exists and that a JSON parser accepts it.
-
 ### 5. Create issues
 
 Create the first issue alone to confirm that Jira accepts the ADF:
@@ -95,5 +85,4 @@ After it succeeds, create the remaining issues in one command chain with `&&`, w
 - When a parent was set, run `acli jira workitem search --jql "parent = <EPIC>" --fields "key,summary,status,issuetype"`. The issue-type field is `issuetype`, not `type`.
 - Inspect one created issue as JSON. Confirm that its description has the three top-level headings in order and no `panel` nodes.
 - Report every created issue key and URL, plus any judgment calls.
-
-Finish only after every created issue is verified and its URL is reported. If creation or verification fails, report the failed issue and the observed error without claiming full success.
+- Report any issue that failed, with its error.
