@@ -169,10 +169,9 @@ Skills apply to individual tasks. You can also install the bundled
 [engineering standards](plugins/yarstack/agent-guidance/engineering-standards/)
 as global guidance. They tell the agent to stay within its authority, read the
 code before changing it, add as little as possible, preserve contracts, handle
-failure paths, and prove behavior with checks that can fail. They also cover
-safe state changes, trust boundaries, naming, comments, and technical writing.
-The directory's README links each rule to its sources and says which rules rest
-on measured evidence and which on judgment.
+failures, and prove behavior with checks that can fail. They also cover comments,
+technical writing, and reports. The directory's README gives the reasons that are
+not obvious.
 
 The plugin does not install these global instructions. To preview the exact
 text, clone this repository and run:
