@@ -2,9 +2,9 @@
 
 ![Yarstack pirate coins](assets/yarstack.png)
 
-Yarstack is a plugin for Codex and Claude Code. It adds skills for investigating
-bugs, designing features, writing and testing code, reviewing changes, and
-delivering pull requests.
+Yarstack is a plugin for Codex, Claude Code, Antigravity, and Pi. It adds skills
+for investigating bugs, designing features, writing and testing code, reviewing
+changes, and delivering pull requests.
 
 Each skill is a Markdown file that tells the agent what to inspect, what it may
 change, how to check the result, and when to stop. Name a skill in your prompt
@@ -31,7 +31,7 @@ You can [read every skill's instructions](plugins/yarstack/skills/) before using
 
 ## Get started
 
-You need Codex or Claude Code with plugin support. Run the commands for the one
+You need one of these agents with plugin support. Run the commands for the one
 you use in your terminal.
 
 ### Codex
@@ -55,6 +55,18 @@ claude plugin install yarstack@yarstack
 Run `/reload-plugins` in Claude Code or start a new session. See
 [Claude Code's plugin guide](https://code.claude.com/docs/en/discover-plugins)
 for installation options.
+
+### Antigravity CLI
+
+```sh
+agy plugin install https://github.com/yarlson/yarstack/tree/main/plugins/yarstack
+```
+
+### Pi
+
+```sh
+pi install git:github.com/yarlson/yarstack
+```
 
 ### Try your first skill
 
@@ -235,8 +247,9 @@ which checks it must run, and when it should stop.
 
 In Claude Code, skills that delegate review or research work run it in the
 bundled [`yarstack:reviewer`](plugins/yarstack/agents/reviewer.md) agent. It has
-no file-editing tools and cannot start other agents. Codex does not load agents
-from plugins, so in Codex these skills use Codex's own subagents.
+no file-editing tools and cannot start other agents. The other
+hosts do not load this agent, so these skills use the host's own subagents or do
+the work without them.
 
 <details>
 <summary><strong>Browse all Yarstack skills</strong></summary>
@@ -335,10 +348,22 @@ claude plugin update yarstack@yarstack
 If you also use Yarbrain, run `claude plugin update yarbrain@yarstack`. Run
 `/reload-plugins` or restart Claude Code.
 
+### Antigravity CLI
+
+Run the install command again. It replaces the installed copy.
+
+### Pi
+
+```sh
+pi update --extensions
+```
+
 ## Work on Yarstack
 
 Each plugin is self-contained under `plugins/yarstack/` or `plugins/yarbrain/`.
-Codex and Claude Code use separate manifests and marketplace catalogs. See
+Codex and Claude Code use separate manifests and marketplace catalogs. Antigravity
+uses `plugins/yarstack/.antigravity-plugin/plugin.json`, and Pi uses the root
+`package.json`. See
 [AGENTS.md](AGENTS.md) for repository rules and [SKILL_FORMAT.md](SKILL_FORMAT.md)
 for skill conventions.
 

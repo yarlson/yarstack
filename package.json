@@ -1,0 +1,15 @@
+{
+  "name": "yarstack",
+  "private": true,
+  "description": "Portable engineering workflows and standards for coding agents.",
+  "license": "MIT",
+  "repository": "github:yarlson/yarstack",
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "skills": [
+      "./plugins/yarstack/skills"
+    ]
+  }
+}

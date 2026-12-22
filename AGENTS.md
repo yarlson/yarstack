@@ -10,12 +10,12 @@
 
 - Keep each installable package self-contained under `plugins/<plugin-name>/`. Marketplace installs are cached copies; runtime paths must not traverse outside the owning plugin root.
 - Follow [`SKILL_FORMAT.md`](SKILL_FORMAT.md) when adding or changing skills.
-- Keep Codex metadata in `.codex-plugin/plugin.json`, Claude metadata in `.claude-plugin/plugin.json`, and their marketplace schemas separate.
-- Keep each plugin's shared identity, author, repository, and version values aligned between its manifests.
-- Do not change `0.1.0` or any later explicit version unless the user requests a release/version change. When changing it, update both manifests for that plugin together.
+- Keep Codex metadata in `.codex-plugin/plugin.json`, Claude metadata in `.claude-plugin/plugin.json`, and their marketplace schemas separate. Keep Antigravity metadata for Yarstack in `.antigravity-plugin/plugin.json` and Pi metadata in the root `package.json`, because Pi installs the whole repository. Yarbrain supports only Codex and Claude Code.
+- Keep each plugin's shared identity, author, repository, and version values aligned between its manifests. The root `package.json` has no version.
+- Do not change `0.1.0` or any later explicit version unless the user requests a release/version change. When changing it, update all manifests for that plugin together.
 - Do not add a plugin-root `CLAUDE.md`; Claude Code does not load it as plugin context.
 - Do not declare skills, hooks, agents, MCP servers, apps, assets, or capabilities before the corresponding package content and behavior exist.
-- Keep every procedure in a skill. Agents under `plugins/<plugin-name>/agents/` load only in Claude Code, because Codex plugins cannot ship agents. Use an agent as a worker that applies skills, and keep each skill usable without it.
+- Keep every procedure in a skill. Agents under `plugins/<plugin-name>/agents/` load only in Claude Code. Codex plugins cannot ship agents, and Antigravity skips an agent whose `tools` value is a string. Do not change that value to a list only for Antigravity: its documentation warns that unmapped tool names can hang an agent. Use an agent as a worker that applies skills, and keep each skill usable without it.
 
 ## Engineering guidance
 

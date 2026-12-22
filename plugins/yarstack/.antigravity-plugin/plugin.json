@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "yarstack",
+  "displayName": "Yarstack",
+  "version": "0.23.0",
+  "description": "Portable engineering workflows and standards for coding agents.",
+  "author": {
+    "name": "Yar Kravtsov",
+    "url": "https://github.com/yarlson"
+  },
+  "homepage": "https://github.com/yarlson/yarstack",
+  "repository": "https://github.com/yarlson/yarstack",
+  "license": "MIT",
+  "keywords": [
+    "agent-toolkit"
+  ],
+  "suggestedPrompts": [
+    "Map this repository before implementing the change.",
+    "Review this change for security and test gaps.",
+    "Turn this agreed design into an implementation plan."
+  ]
+}
