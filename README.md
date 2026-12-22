@@ -133,7 +133,7 @@ focused bug fix, start with `behavior-implement`.
 | Your question | Skill |
 | --- | --- |
 | Can this change let one tenant access another tenant's data? | [`security-review`](plugins/yarstack/skills/security-review/SKILL.md) |
-| Do these tests prove retries and partial failure behave correctly? | [`test-gap-review`](plugins/yarstack/skills/test-gap-review/SKILL.md) |
+| Do these tests prove retries and partial failure behave correctly? | [`code-review`](plugins/yarstack/skills/code-review/SKILL.md) |
 | Can we roll this change out and recover if it fails? | [`rollout-readiness-review`](plugins/yarstack/skills/rollout-readiness-review/SKILL.md) |
 | Does CI actually check the behavior we depend on? | [`ci-review`](plugins/yarstack/skills/ci-review/SKILL.md) |
 | What does this branch change, and why? | [`changes-explain`](plugins/yarstack/skills/changes-explain/SKILL.md) |
@@ -266,9 +266,8 @@ from plugins, so in Codex these skills use Codex's own subagents.
 
 | Skill | Use it to |
 | --- | --- |
-| [`code-review`](plugins/yarstack/skills/code-review/SKILL.md) | Assign agents to review specific risks, then verify their findings. |
+| [`code-review`](plugins/yarstack/skills/code-review/SKILL.md) | Assign agents to review specific risks, including weak tests, then verify their findings. |
 | [`claude-review`](plugins/yarstack/skills/claude-review/SKILL.md) | Run an independent Claude Opus review, then check the findings locally. |
-| [`test-gap-review`](plugins/yarstack/skills/test-gap-review/SKILL.md) | Check whether tests and other evidence prove the intended behavior. |
 | [`security-review`](plugins/yarstack/skills/security-review/SKILL.md) | Trace a focused trust boundary or exploit path. |
 | [`dependency-review`](plugins/yarstack/skills/dependency-review/SKILL.md) | Check dependency provenance, version pinning, and reproducibility. |
 | [`ci-review`](plugins/yarstack/skills/ci-review/SKILL.md) | Audit CI workflows and the checks they provide. |

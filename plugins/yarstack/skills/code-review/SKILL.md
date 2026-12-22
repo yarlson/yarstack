@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Orchestrate an adaptive multi-agent review of a pull request or local change that builds a structural and semantic brief, assigns risk-based reviewer lanes at runtime, challenges and deduplicates their findings, verifies each one, and renders an evidence-backed review. Use when a pull request or local change needs independent review lanes, adversarial challenge, or GitHub-ready findings.
+description: Orchestrate an adaptive multi-agent review of a pull request or local change that builds a structural and semantic brief, assigns risk-based reviewer lanes at runtime, challenges and deduplicates their findings, verifies each one, and renders an evidence-backed review. Use when a pull request or local change needs independent review lanes, adversarial challenge, or GitHub-ready findings, or when the user asks whether existing tests prove the intended behavior.
 ---
 
 # Code Review
@@ -23,6 +23,8 @@ Turn independent, risk-focused analysis of one change into verified findings. St
 The **general lane** reads the whole enclosing function of each hunk, because defects in unchanged lines of a touched function are in scope. For each deleted line, it finds where the new code keeps the behavior that the line enforced. It follows callers up to the entry point, including what runs after the call returns and every deadline the call must fit.
 
 The **adversarial lane** gets the brief and the raw findings. It attacks the assumptions behind the change, looks for ways to report success with a wrong result or half-changed state, and asks whether each fix acts where the defect starts or only narrows its window. It also names unsupported findings and paths that no lane examined.
+
+A **tests lane** asks whether each high-risk test would fail if the behavior broke, for example after a flipped condition or a removed call. It looks for expected values derived from the code, mocks of code that the system owns, and claims about ordering, restart, or recovery that rest on one example. A coverage number is not evidence. Mutate code only in a scratch copy. When the user asks only about test sufficiency, run just this lane and mark each claim verified, not verified, or inconclusive.
 
 ## Finding standard
 

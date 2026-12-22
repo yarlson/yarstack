@@ -17,7 +17,7 @@ Gather reproducible evidence from the actual graphical surface without changing 
 6. Check loading, empty, error, keyboard, focus, responsive, and cleanup states only when material to the contract.
 7. Clean up only servers, profiles, sessions, and artifacts created by this workflow.
 
-Keep verification read-only unless the parent task separately authorizes implementation. Use `behavior-implement` for fixes, and `test-gap-review` for evidence sufficiency.
+Keep verification read-only unless the parent task separately authorizes implementation. Use `behavior-implement` for fixes, and `code-review` for evidence sufficiency.
 
 Do not retain sensitive evidence, use stale selectors, or terminate user-owned resources.
 
